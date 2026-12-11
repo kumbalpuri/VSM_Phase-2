@@ -1,0 +1,2089 @@
+{
+  "vsm-demo-ev1-current": {
+    "revisionNumber": 2,
+    "reviewHistory": [
+      {
+        "id": "rev-vsm-demo-ev1-current-r1",
+        "revisionNumber": 1,
+        "cycleLabel": "Q3 2026 Review (Post Laser Upgrade)",
+        "reviewedAt": "2026-10-15T14:30:00.000Z",
+        "reviewer": "Sarah Jenkins",
+        "reviewNotes": "Completed Dual-Head Laser Weld Kaizen (CT 102s -> 83s) and capped inter-station WIP.",
+        "metrics": {
+          "leadTimeDays": 27.61,
+          "leadTimeHours": 662.64,
+          "vaTimeSec": 490,
+          "pcePct": 0.021,
+          "taktTimeSec": 90,
+          "dailyDemand": 600,
+          "wipDays": 13.6,
+          "bottleneckName": "OP-30 Laser Busbar Welding",
+          "kaizenCount": 2
+        },
+        "snapshotData": {
+          "id": "vsm-demo-ev1-current",
+          "projectType": "product_vsm",
+          "trackingNumber": "EV1",
+          "title": "EV Battery Pack Module Assembly",
+          "organization": "Powertrain Plant 1 — Detroit",
+          "productFamily": "400V Cell-to-Pack Modules",
+          "author": "Sarah Jenkins",
+          "version": 1,
+          "revisionNumber": 1,
+          "stateType": "current",
+          "createdAt": "2026-06-15T08:00:00.000Z",
+          "updatedAt": "2026-06-15T08:00:00.000Z",
+          "demand": {
+            "customerName": "OEM Vehicle Assembly — Plant B",
+            "dailyDemandUnits": 600,
+            "shiftsPerDay": 2,
+            "hoursPerShift": 8,
+            "breaksCount": 2,
+            "breakMinutesEach": 15,
+            "shippingFrequency": "Daily Milk-Run",
+            "shippingHoldingDays": 2.5,
+            "isCustomOrder": false
+          },
+          "supplier": {
+            "supplierName": "CellTech Lithium Korea",
+            "procurementWaitingDays": 4,
+            "deliveryLeadTimeDays": 10,
+            "transportMode": "ship",
+            "rawMaterialStockUnits": 4200,
+            "vendors": [
+              {
+                "id": "v-ev1-1",
+                "vendorName": "CellTech Lithium Korea",
+                "materialSupplied": "Prismatic NMC Cells",
+                "procurementWaitingDays": 4,
+                "deliveryLeadTimeDays": 10,
+                "transportMode": "ship"
+              },
+              {
+                "id": "v-ev1-2",
+                "vendorName": "AluFrame Precision",
+                "materialSupplied": "Module Compression Plates",
+                "procurementWaitingDays": 2,
+                "deliveryLeadTimeDays": 4,
+                "transportMode": "truck"
+              }
+            ],
+            "rawMaterials": [
+              {
+                "id": "rm-ev1-1",
+                "materialName": "Prismatic NMC Cells",
+                "vendorName": "CellTech Lithium Korea",
+                "stockUnits": 3000,
+                "unitOfMeasure": "pcs"
+              },
+              {
+                "id": "rm-ev1-2",
+                "materialName": "Module Compression Plates",
+                "vendorName": "AluFrame Precision",
+                "stockUnits": 1200,
+                "unitOfMeasure": "pcs"
+              }
+            ]
+          },
+          "informationFlow": {
+            "controlDepartment": "Plant Production Control (SAP)",
+            "orderReceptionChannel": "Electronic EDI/Web",
+            "hasDatabaseStorage": true,
+            "createBuyingList": true,
+            "preliminaryScheduleDays": 5,
+            "weeklySchedule": true,
+            "scheduleDistribution": "Floor Supervisors",
+            "scheduleFrequency": "Weekly"
+          },
+          "processes": [
+            {
+              "id": "p-ev1-1",
+              "order": 1,
+              "name": "OP-10 Cell Grading & OCV",
+              "type": "dedicated",
+              "cycleTimeSeconds": 78,
+              "changeoverSeconds": 900,
+              "uptimePercent": 93,
+              "qualityPercent": 99.1,
+              "operatorsCount": 2
+            },
+            {
+              "id": "p-ev1-2",
+              "order": 2,
+              "name": "OP-20 Module Stacking & Compression",
+              "type": "dedicated",
+              "cycleTimeSeconds": 86,
+              "changeoverSeconds": 1200,
+              "uptimePercent": 91,
+              "qualityPercent": 98.8,
+              "operatorsCount": 2
+            },
+            {
+              "id": "p-ev1-3",
+              "order": 3,
+              "name": "OP-30 Laser Busbar Welding",
+              "type": "dedicated",
+              "cycleTimeSeconds": 102,
+              "changeoverSeconds": 1800,
+              "uptimePercent": 86,
+              "qualityPercent": 97.4,
+              "operatorsCount": 2
+            },
+            {
+              "id": "p-ev1-4",
+              "order": 4,
+              "name": "OP-40 Thermal Adhesive Dispense",
+              "type": "dedicated",
+              "cycleTimeSeconds": 74,
+              "changeoverSeconds": 600,
+              "uptimePercent": 94,
+              "qualityPercent": 99,
+              "operatorsCount": 1
+            },
+            {
+              "id": "p-ev1-5",
+              "order": 5,
+              "name": "OP-50 HV Isolation & EOL Test",
+              "type": "dedicated",
+              "cycleTimeSeconds": 88,
+              "changeoverSeconds": 300,
+              "uptimePercent": 95,
+              "qualityPercent": 98.5,
+              "operatorsCount": 2
+            },
+            {
+              "id": "p-ev1-6",
+              "order": 6,
+              "name": "OP-60 Final Packout & Traceability",
+              "type": "dedicated",
+              "cycleTimeSeconds": 62,
+              "changeoverSeconds": 180,
+              "uptimePercent": 98,
+              "qualityPercent": 99.8,
+              "operatorsCount": 1
+            }
+          ],
+          "buffers": [
+            {
+              "id": "b-ev1-1",
+              "afterProcessId": "p-ev1-1",
+              "wipQuantity": 900,
+              "calculatedDays": 1.5,
+              "flowType": "push"
+            },
+            {
+              "id": "b-ev1-2",
+              "afterProcessId": "p-ev1-2",
+              "wipQuantity": 1200,
+              "calculatedDays": 2,
+              "flowType": "push"
+            },
+            {
+              "id": "b-ev1-3",
+              "afterProcessId": "p-ev1-3",
+              "wipQuantity": 720,
+              "calculatedDays": 1.2,
+              "flowType": "push"
+            },
+            {
+              "id": "b-ev1-4",
+              "afterProcessId": "p-ev1-4",
+              "wipQuantity": 480,
+              "calculatedDays": 0.8,
+              "flowType": "fifo"
+            },
+            {
+              "id": "b-ev1-5",
+              "afterProcessId": "p-ev1-5",
+              "wipQuantity": 360,
+              "calculatedDays": 0.6,
+              "flowType": "fifo"
+            }
+          ],
+          "kaizenBursts": [
+            {
+              "id": "kz-ev1-1",
+              "nodeId": "p-ev1-3",
+              "nodeName": "OP-30 Laser Busbar Welding",
+              "title": "Dual-Head Laser Weld & SMED",
+              "description": "Cut laser welding CT below 82s Takt and slash fixture changeover from 30m to 8m.",
+              "wasteCategory": "Waiting",
+              "priority": "high",
+              "status": "implemented",
+              "owner": "M. Patel (IE)",
+              "targetDate": "2026-09-30",
+              "expectedGain": "-20s CT, +6% OEE",
+              "createdAt": "2026-06-20T10:00:00.000Z"
+            },
+            {
+              "id": "kz-ev1-2",
+              "nodeId": "p-ev1-2",
+              "nodeName": "OP-20 Module Stacking & Compression",
+              "title": "FIFO Supermarket Before Laser",
+              "description": "Cap inter-station WIP at 180 modules using pull Kanban lane.",
+              "wasteCategory": "Inventory",
+              "priority": "medium",
+              "status": "in-progress",
+              "owner": "R. Alvarez (Logistics)",
+              "targetDate": "2027-01-15",
+              "expectedGain": "-3.2d Lead Time",
+              "createdAt": "2026-10-05T10:00:00.000Z"
+            }
+          ],
+          "projectCharter": {
+            "workshopTitle": "VSM Workshop: EV Battery Pack Module Assembly",
+            "workshopDate": "October 2026",
+            "projectDescription": "Dock-to-dock value stream transformation for 400V prismatic battery modules feeding final pack assembly.",
+            "problemStatement": "Laser busbar welding bottleneck (102s vs 90s Takt) and excessive batch WIP drove 15+ days lead time and overtime.",
+            "processOwner": "Sarah Jenkins",
+            "expectedBusinessResults": "Achieve <85s balanced cycle time, reduce dock-to-dock lead time by 55%, and raise FPY above 98%.",
+            "disclaimerOrg": "Powertrain Plant 1 — Detroit",
+            "cftTeam": [
+              {
+                "id": "cft-ev1-1",
+                "department": "Production",
+                "memberNames": "Sarah Jenkins",
+                "role": "Process Owner"
+              },
+              {
+                "id": "cft-ev1-2",
+                "department": "IE",
+                "memberNames": "Meera Patel",
+                "role": "Facilitator"
+              },
+              {
+                "id": "cft-ev1-3",
+                "department": "Logistic",
+                "memberNames": "Ricardo Alvarez",
+                "role": "Core Member"
+              },
+              {
+                "id": "cft-ev1-4",
+                "department": "QA",
+                "memberNames": "Hannah Brooks",
+                "role": "Core Member"
+              }
+            ]
+          },
+          "tracking": {
+            "vsmType": "Product VSM",
+            "department": "EV Powertrain",
+            "projectLeader": "Sarah Jenkins",
+            "champion": "VP Electrification",
+            "currentStage": "done",
+            "futureStage": "in_progress",
+            "analysisStage": "done",
+            "processChange": "Yes",
+            "reviewDate": "2026-10-15",
+            "nextReviewDate": "2027-04-15",
+            "calculatedSavingsText": "6.1d LT reduction · €185k WIP freed",
+            "savingsEuro": 185000,
+            "lessonsLearned": "Dual-head laser welding eliminated overtime and stabilized Takt margin.",
+            "jiraTicket": "VSM-EV1-2026",
+            "comments": "Cycle 1 promoted to Rev 2 Current; Future State targeting 1-piece cell flow.",
+            "cftInvolvement": {
+              "Prod": true,
+              "IE": true,
+              "Logistics": true,
+              "QA": true
+            }
+          },
+          "notes": "Rev 1 Baseline prior to Dual-Head Laser Weld upgrade."
+        }
+      }
+    ]
+  },
+  "vsm-demo-ev1-future": {
+    "revisionNumber": 2
+  },
+  "vsm-demo-trb-current": {
+    "revisionNumber": 2,
+    "reviewHistory": [
+      {
+        "id": "rev-vsm-demo-trb-current-r1",
+        "revisionNumber": 1,
+        "cycleLabel": "Nov 2026 SMED Review",
+        "reviewedAt": "2026-11-05T11:00:00.000Z",
+        "reviewer": "Vikram Deshmukh",
+        "reviewNotes": "Deployed zero-point pallets on 5-Axis Milling and reduced casting lot size by 45%.",
+        "metrics": {
+          "leadTimeDays": 27.76,
+          "leadTimeHours": 666.24,
+          "vaTimeSec": 572,
+          "pcePct": 0.024,
+          "taktTimeSec": 128.6,
+          "dailyDemand": 420,
+          "wipDays": 18.75,
+          "bottleneckName": "OP-20 5-Axis Contour Milling",
+          "kaizenCount": 1
+        },
+        "snapshotData": {
+          "id": "vsm-demo-trb-current",
+          "projectType": "product_vsm",
+          "trackingNumber": "TRB",
+          "title": "Precision CNC Turbocharger Housing Line",
+          "organization": "Precision Machining Div — Pune",
+          "productFamily": "VGT Cast-Iron & Aluminum Housings",
+          "author": "Vikram Deshmukh",
+          "version": 1,
+          "revisionNumber": 1,
+          "stateType": "current",
+          "createdAt": "2026-05-10T08:00:00.000Z",
+          "updatedAt": "2026-05-10T08:00:00.000Z",
+          "demand": {
+            "customerName": "Global Diesel & Hybrid Powertrains",
+            "dailyDemandUnits": 420,
+            "shiftsPerDay": 2,
+            "hoursPerShift": 8,
+            "breaksCount": 2,
+            "breakMinutesEach": 15,
+            "shippingFrequency": "3x Weekly",
+            "shippingHoldingDays": 3,
+            "isCustomOrder": false
+          },
+          "supplier": {
+            "supplierName": "Bharat Foundry Castings",
+            "procurementWaitingDays": 3,
+            "deliveryLeadTimeDays": 6,
+            "transportMode": "truck",
+            "rawMaterialStockUnits": 3360,
+            "vendors": [
+              {
+                "id": "v-trb-1",
+                "vendorName": "Bharat Foundry Castings",
+                "materialSupplied": "Raw Turbine Castings",
+                "procurementWaitingDays": 3,
+                "deliveryLeadTimeDays": 6,
+                "transportMode": "truck"
+              }
+            ],
+            "rawMaterials": [
+              {
+                "id": "rm-trb-1",
+                "materialName": "Raw Turbine Castings",
+                "vendorName": "Bharat Foundry Castings",
+                "stockUnits": 3360,
+                "unitOfMeasure": "pcs"
+              }
+            ]
+          },
+          "informationFlow": {
+            "controlDepartment": "PPC Scheduling Desk",
+            "orderReceptionChannel": "Electronic EDI/Web",
+            "hasDatabaseStorage": true,
+            "createBuyingList": true,
+            "preliminaryScheduleDays": 4,
+            "weeklySchedule": true,
+            "scheduleDistribution": "Floor Supervisors",
+            "scheduleFrequency": "Daily"
+          },
+          "processes": [
+            {
+              "id": "p-trb-1",
+              "order": 1,
+              "name": "OP-10 Rough CNC Turning",
+              "type": "dedicated",
+              "cycleTimeSeconds": 112,
+              "changeoverSeconds": 2400,
+              "uptimePercent": 88,
+              "qualityPercent": 98.2,
+              "operatorsCount": 1
+            },
+            {
+              "id": "p-trb-2",
+              "order": 2,
+              "name": "OP-20 5-Axis Contour Milling",
+              "type": "dedicated",
+              "cycleTimeSeconds": 138,
+              "changeoverSeconds": 3600,
+              "uptimePercent": 84,
+              "qualityPercent": 97.5,
+              "operatorsCount": 2
+            },
+            {
+              "id": "p-trb-3",
+              "order": 3,
+              "name": "OP-30 Precision Bore Honing",
+              "type": "dedicated",
+              "cycleTimeSeconds": 95,
+              "changeoverSeconds": 1200,
+              "uptimePercent": 92,
+              "qualityPercent": 99.1,
+              "operatorsCount": 1
+            },
+            {
+              "id": "p-trb-4",
+              "order": 4,
+              "name": "OP-40 Ultrasonic Wash & Deburr",
+              "type": "shared",
+              "cycleTimeSeconds": 68,
+              "changeoverSeconds": 300,
+              "uptimePercent": 96,
+              "qualityPercent": 99.6,
+              "operatorsCount": 1
+            },
+            {
+              "id": "p-trb-5",
+              "order": 5,
+              "name": "OP-50 CMM Dimensional Audit",
+              "type": "dedicated",
+              "cycleTimeSeconds": 105,
+              "changeoverSeconds": 600,
+              "uptimePercent": 97,
+              "qualityPercent": 99.4,
+              "operatorsCount": 1
+            },
+            {
+              "id": "p-trb-6",
+              "order": 6,
+              "name": "OP-60 Anti-Rust Oil & Pack",
+              "type": "dedicated",
+              "cycleTimeSeconds": 54,
+              "changeoverSeconds": 180,
+              "uptimePercent": 99,
+              "qualityPercent": 99.9,
+              "operatorsCount": 1
+            }
+          ],
+          "buffers": [
+            {
+              "id": "b-trb-1",
+              "afterProcessId": "p-trb-1",
+              "wipQuantity": 840,
+              "calculatedDays": 2,
+              "flowType": "push"
+            },
+            {
+              "id": "b-trb-2",
+              "afterProcessId": "p-trb-2",
+              "wipQuantity": 1050,
+              "calculatedDays": 2.5,
+              "flowType": "push"
+            },
+            {
+              "id": "b-trb-3",
+              "afterProcessId": "p-trb-3",
+              "wipQuantity": 630,
+              "calculatedDays": 1.5,
+              "flowType": "push"
+            },
+            {
+              "id": "b-trb-4",
+              "afterProcessId": "p-trb-4",
+              "wipQuantity": 420,
+              "calculatedDays": 1,
+              "flowType": "fifo"
+            },
+            {
+              "id": "b-trb-5",
+              "afterProcessId": "p-trb-5",
+              "wipQuantity": 315,
+              "calculatedDays": 0.75,
+              "flowType": "push"
+            }
+          ],
+          "kaizenBursts": [
+            {
+              "id": "kz-trb-1",
+              "nodeId": "p-trb-2",
+              "nodeName": "OP-20 5-Axis Contour Milling",
+              "title": "Zero-Point Hydraulic Clamping (SMED)",
+              "description": "Convert 5-Axis Milling setup from 60 min manual shimming to 12 min zero-point pallets.",
+              "wasteCategory": "Waiting",
+              "priority": "high",
+              "status": "implemented",
+              "owner": "V. Deshmukh",
+              "targetDate": "2026-09-10",
+              "expectedGain": "-48m CO, -24s CT",
+              "createdAt": "2026-05-18T10:00:00.000Z"
+            }
+          ],
+          "projectCharter": {
+            "workshopTitle": "VSM Workshop: CNC Turbocharger Housing Cell",
+            "workshopDate": "November 2026",
+            "projectDescription": "Reduce machining batch sizes and eliminate 5-axis milling bottleneck on VGT housings.",
+            "problemStatement": "High setup times (60m) forced 400-piece batches and 18.75 days total lead time.",
+            "processOwner": "Vikram Deshmukh",
+            "expectedBusinessResults": "Cut lead time below 8 days, improve OEE to 92%, and halve machining WIP.",
+            "disclaimerOrg": "Precision Machining Div — Pune",
+            "cftTeam": [
+              {
+                "id": "cft-trb-1",
+                "department": "Production",
+                "memberNames": "Vikram Deshmukh",
+                "role": "Process Owner"
+              },
+              {
+                "id": "cft-trb-2",
+                "department": "Maint",
+                "memberNames": "Anil Kulkarni",
+                "role": "Core Member"
+              },
+              {
+                "id": "cft-trb-3",
+                "department": "QA",
+                "memberNames": "Priya Nair",
+                "role": "Core Member"
+              }
+            ]
+          },
+          "tracking": {
+            "vsmType": "Product VSM",
+            "department": "CNC Machining",
+            "projectLeader": "Vikram Deshmukh",
+            "champion": "Plant Head Pune",
+            "currentStage": "done",
+            "futureStage": "in_progress",
+            "analysisStage": "done",
+            "processChange": "Yes",
+            "reviewDate": "2026-11-05",
+            "nextReviewDate": "2027-05-05",
+            "calculatedSavingsText": "7.5d LT cut · €142k inventory saved",
+            "savingsEuro": 142000,
+            "lessonsLearned": "Zero-point clamping cut changeover by 80% and enabled smaller casting lots.",
+            "jiraTicket": "VSM-TRB-2026",
+            "comments": "SMED Cycle 1 complete; Future State adds robotic tending.",
+            "cftInvolvement": {
+              "Prod": true,
+              "Maint": true,
+              "QA": true
+            }
+          },
+          "notes": "Rev 1 baseline before SMED pallet conversion."
+        }
+      }
+    ]
+  },
+  "vsm-demo-trb-future": {
+    "revisionNumber": 2
+  },
+  "vsm-demo20-inv-current": {
+    "revisionNumber": 2,
+    "reviewHistory": [
+      {
+        "id": "rev-vsm-demo20-inv-current-r1",
+        "revisionNumber": 1,
+        "cycleLabel": "Q3 2026 Review (Post Gate-Driver Automation)",
+        "reviewedAt": "2026-10-20T14:00:00.000Z",
+        "reviewer": "Markus Lindner",
+        "reviewNotes": "Automated torque spindle cut OP-30 CT by 20% and eliminated weekend overtime.",
+        "metrics": {
+          "leadTimeDays": 17.23,
+          "leadTimeHours": 413.52,
+          "vaTimeSec": 580,
+          "pcePct": 0.039,
+          "taktTimeSec": 112.5,
+          "dailyDemand": 480,
+          "wipDays": 8.72,
+          "bottleneckName": "OP-30 DC-Link Cap & Gate Driver Assy",
+          "kaizenCount": 1
+        },
+        "snapshotData": {
+          "id": "vsm-demo20-inv-current",
+          "projectType": "product_vsm",
+          "trackingNumber": "INV",
+          "title": "SiC Power Inverter Final Assembly Line",
+          "organization": "E-Mobility Plant — Stuttgart",
+          "productFamily": "800V SiC Traction Inverters",
+          "author": "Markus Lindner",
+          "version": 1,
+          "revisionNumber": 1,
+          "stateType": "current",
+          "createdAt": "2026-05-02T08:00:00.000Z",
+          "updatedAt": "2026-08-20T10:00:00.000Z",
+          "demand": {
+            "customerName": "Premium EV Axle Assembly",
+            "dailyDemandUnits": 480,
+            "shiftsPerDay": 2,
+            "hoursPerShift": 8,
+            "breaksCount": 2,
+            "breakMinutesEach": 15,
+            "shippingFrequency": "Every 4 Hours (Kanban)",
+            "shippingHoldingDays": 1.4,
+            "isCustomOrder": false
+          },
+          "supplier": {
+            "supplierName": "Infineon SiC Modules GmbH",
+            "procurementWaitingDays": 2.5,
+            "deliveryLeadTimeDays": 6,
+            "transportMode": "truck",
+            "rawMaterialStockUnits": 2160,
+            "vendors": [
+              {
+                "id": "v-inv-1",
+                "vendorName": "Infineon SiC Modules GmbH",
+                "materialSupplied": "SiC Half-Bridge Power Bricks",
+                "procurementWaitingDays": 2.5,
+                "deliveryLeadTimeDays": 6,
+                "transportMode": "truck"
+              },
+              {
+                "id": "v-inv-2",
+                "vendorName": "RheinDie Castings",
+                "materialSupplied": "Liquid-Cooled Aluminum Housings",
+                "procurementWaitingDays": 1.5,
+                "deliveryLeadTimeDays": 4,
+                "transportMode": "truck"
+              }
+            ],
+            "rawMaterials": [
+              {
+                "id": "rm-inv-1",
+                "materialName": "SiC Half-Bridge Power Bricks",
+                "vendorName": "Infineon SiC Modules GmbH",
+                "stockUnits": 1404,
+                "unitOfMeasure": "pcs"
+              },
+              {
+                "id": "rm-inv-2",
+                "materialName": "Liquid-Cooled Aluminum Housings",
+                "vendorName": "RheinDie Castings",
+                "stockUnits": 756,
+                "unitOfMeasure": "pcs"
+              }
+            ]
+          },
+          "informationFlow": {
+            "controlDepartment": "Power Electronics PPC",
+            "orderReceptionChannel": "Electronic EDI/Web",
+            "hasDatabaseStorage": true,
+            "createBuyingList": true,
+            "preliminaryScheduleDays": 3,
+            "weeklySchedule": true,
+            "scheduleDistribution": "Electronic Kanban",
+            "scheduleFrequency": "Daily"
+          },
+          "processes": [
+            {
+              "id": "p-inv-1",
+              "order": 1,
+              "name": "OP-10 Thermal Paste & Heatsink Mount",
+              "type": "dedicated",
+              "cycleTimeSeconds": 82,
+              "changeoverSeconds": 600,
+              "uptimePercent": 95,
+              "qualityPercent": 99.4,
+              "operatorsCount": 1
+            },
+            {
+              "id": "p-inv-2",
+              "order": 2,
+              "name": "OP-20 SiC Module Sintering & Torque",
+              "type": "dedicated",
+              "cycleTimeSeconds": 108,
+              "changeoverSeconds": 1200,
+              "uptimePercent": 91,
+              "qualityPercent": 98.7,
+              "operatorsCount": 2
+            },
+            {
+              "id": "p-inv-3",
+              "order": 3,
+              "name": "OP-30 DC-Link Cap & Gate Driver Assy",
+              "type": "dedicated",
+              "cycleTimeSeconds": 122,
+              "changeoverSeconds": 900,
+              "uptimePercent": 88,
+              "qualityPercent": 98.1,
+              "operatorsCount": 2
+            },
+            {
+              "id": "p-inv-4",
+              "order": 4,
+              "name": "OP-40 Ultrasonic Busbar Weld",
+              "type": "dedicated",
+              "cycleTimeSeconds": 94,
+              "changeoverSeconds": 720,
+              "uptimePercent": 93,
+              "qualityPercent": 99,
+              "operatorsCount": 1
+            },
+            {
+              "id": "p-inv-5",
+              "order": 5,
+              "name": "OP-50 HV Dyno & Dielectric EOL Test",
+              "type": "dedicated",
+              "cycleTimeSeconds": 110,
+              "changeoverSeconds": 480,
+              "uptimePercent": 94,
+              "qualityPercent": 98.5,
+              "operatorsCount": 2
+            },
+            {
+              "id": "p-inv-6",
+              "order": 6,
+              "name": "OP-60 Laser Serialization & Packout",
+              "type": "dedicated",
+              "cycleTimeSeconds": 64,
+              "changeoverSeconds": 180,
+              "uptimePercent": 98,
+              "qualityPercent": 99.8,
+              "operatorsCount": 1
+            }
+          ],
+          "buffers": [
+            {
+              "id": "b-inv-1",
+              "afterProcessId": "p-inv-1",
+              "wipQuantity": 288,
+              "calculatedDays": 0.6,
+              "flowType": "fifo"
+            },
+            {
+              "id": "b-inv-2",
+              "afterProcessId": "p-inv-2",
+              "wipQuantity": 672,
+              "calculatedDays": 1.4,
+              "flowType": "push"
+            },
+            {
+              "id": "b-inv-3",
+              "afterProcessId": "p-inv-3",
+              "wipQuantity": 528,
+              "calculatedDays": 1.1,
+              "flowType": "push"
+            },
+            {
+              "id": "b-inv-4",
+              "afterProcessId": "p-inv-4",
+              "wipQuantity": 384,
+              "calculatedDays": 0.8,
+              "flowType": "fifo"
+            },
+            {
+              "id": "b-inv-5",
+              "afterProcessId": "p-inv-5",
+              "wipQuantity": 240,
+              "calculatedDays": 0.5,
+              "flowType": "pull_kanban",
+              "kanbanCardsCount": 5
+            }
+          ],
+          "kaizenBursts": [
+            {
+              "id": "kz-inv-1",
+              "nodeId": "p-inv-3",
+              "nodeName": "OP-30 DC-Link Cap & Gate Driver Assy",
+              "title": "Automated Gate-Driver Torque & Vision Check",
+              "description": "Bring OP-30 cycle time below 112.5s Takt and replace batch carts with 20-unit FIFO lanes.",
+              "wasteCategory": "Waiting",
+              "priority": "high",
+              "status": "implemented",
+              "owner": "Markus Lindner",
+              "targetDate": "2027-03-15",
+              "expectedGain": "-24s CT, -3.1d LT",
+              "createdAt": "2026-05-02T08:00:00.000Z"
+            }
+          ],
+          "projectCharter": {
+            "workshopTitle": "VSM Workshop: SiC Power Inverter Final Assembly Line",
+            "workshopDate": "November 2026",
+            "projectDescription": "Dock-to-dock value stream analysis for 800V SiC Traction Inverters at E-Mobility Plant — Stuttgart.",
+            "problemStatement": "Bring OP-30 cycle time below 112.5s Takt and replace batch carts with 20-unit FIFO lanes.",
+            "processOwner": "Markus Lindner",
+            "expectedBusinessResults": "Deliver -24s CT, -3.1d LT and establish pull-based continuous flow.",
+            "disclaimerOrg": "E-Mobility Plant — Stuttgart",
+            "cftTeam": [
+              {
+                "id": "cft-inv-1",
+                "department": "Production",
+                "memberNames": "Markus Lindner",
+                "role": "Process Owner"
+              },
+              {
+                "id": "cft-inv-2",
+                "department": "IE",
+                "memberNames": "Lean Engineer",
+                "role": "Facilitator"
+              },
+              {
+                "id": "cft-inv-3",
+                "department": "QA",
+                "memberNames": "Quality Lead",
+                "role": "Core Member"
+              }
+            ]
+          },
+          "tracking": {
+            "vsmType": "Product VSM",
+            "department": "Power Electronics",
+            "projectLeader": "Markus Lindner",
+            "champion": "VP E-Drive Operations",
+            "currentStage": "done",
+            "futureStage": "done",
+            "analysisStage": "done",
+            "processChange": "Yes",
+            "reviewDate": "2026-11-15",
+            "nextReviewDate": "2027-05-15",
+            "calculatedSavingsText": "-24s CT, -3.1d LT · €215k",
+            "savingsEuro": 215000,
+            "lessonsLearned": "Automated torque spindle cut OP-30 CT by 20% and eliminated weekend overtime.",
+            "jiraTicket": "VSM-INV-2026",
+            "comments": "Cycle 1 completed & promoted to Rev 2.",
+            "cftInvolvement": {
+              "Prod": true,
+              "IE": true,
+              "QA": true,
+              "Logistics": true
+            }
+          },
+          "notes": "800V SiC Traction Inverters manufacturing value stream (E-Mobility Plant — Stuttgart)."
+        }
+      }
+    ]
+  },
+  "vsm-demo20-inv-future": {
+    "revisionNumber": 2
+  },
+  "vsm-demo20-brk-current": {
+    "revisionNumber": 2,
+    "reviewHistory": [
+      {
+        "id": "rev-vsm-demo20-brk-current-r1",
+        "revisionNumber": 1,
+        "cycleLabel": "Oct 2026 SMED & Flow Balancing Review",
+        "reviewedAt": "2026-10-20T14:00:00.000Z",
+        "reviewer": "Carlos Mendoza",
+        "reviewNotes": "Balanced piston insertion across dual ergonomic presses and halved casting lot sizes.",
+        "metrics": {
+          "leadTimeDays": 16.45,
+          "leadTimeHours": 394.8,
+          "vaTimeSec": 380,
+          "pcePct": 0.027,
+          "taktTimeSec": 88,
+          "dailyDemand": 920,
+          "wipDays": 9.45,
+          "bottleneckName": "OP-30 Piston & Seal Press Insertion",
+          "kaizenCount": 1
+        },
+        "snapshotData": {
+          "id": "vsm-demo20-brk-current",
+          "projectType": "product_vsm",
+          "trackingNumber": "BRK",
+          "title": "Electro-Hydraulic Brake Caliper Machining & Assy",
+          "organization": "Chassis Systems Plant — Monterrey",
+          "productFamily": "Gen-4 Floating & Fixed Calipers",
+          "author": "Carlos Mendoza",
+          "version": 1,
+          "revisionNumber": 1,
+          "stateType": "current",
+          "createdAt": "2026-06-05T08:00:00.000Z",
+          "updatedAt": "2026-08-20T10:00:00.000Z",
+          "demand": {
+            "customerName": "North America SUV Assembly",
+            "dailyDemandUnits": 920,
+            "shiftsPerDay": 3,
+            "hoursPerShift": 8,
+            "breaksCount": 2,
+            "breakMinutesEach": 15,
+            "shippingFrequency": "Daily Sequenced Truck",
+            "shippingHoldingDays": 1.8,
+            "isCustomOrder": false
+          },
+          "supplier": {
+            "supplierName": "Fundicion Norte Castings",
+            "procurementWaitingDays": 2,
+            "deliveryLeadTimeDays": 5,
+            "transportMode": "truck",
+            "rawMaterialStockUnits": 4600,
+            "vendors": [
+              {
+                "id": "v-brk-1",
+                "vendorName": "Fundicion Norte Castings",
+                "materialSupplied": "Ductile Iron Caliper Castings",
+                "procurementWaitingDays": 2,
+                "deliveryLeadTimeDays": 5,
+                "transportMode": "truck"
+              },
+              {
+                "id": "v-brk-2",
+                "vendorName": "Precision Seals Corp",
+                "materialSupplied": "EPDM Piston Seals & Boots",
+                "procurementWaitingDays": 1.2,
+                "deliveryLeadTimeDays": 5,
+                "transportMode": "truck"
+              }
+            ],
+            "rawMaterials": [
+              {
+                "id": "rm-brk-1",
+                "materialName": "Ductile Iron Caliper Castings",
+                "vendorName": "Fundicion Norte Castings",
+                "stockUnits": 2990,
+                "unitOfMeasure": "pcs"
+              },
+              {
+                "id": "rm-brk-2",
+                "materialName": "EPDM Piston Seals & Boots",
+                "vendorName": "Precision Seals Corp",
+                "stockUnits": 1610,
+                "unitOfMeasure": "pcs"
+              }
+            ]
+          },
+          "informationFlow": {
+            "controlDepartment": "Chassis Machining PPC",
+            "orderReceptionChannel": "Electronic EDI/Web",
+            "hasDatabaseStorage": true,
+            "createBuyingList": true,
+            "preliminaryScheduleDays": 3,
+            "weeklySchedule": true,
+            "scheduleDistribution": "Floor Supervisors",
+            "scheduleFrequency": "Daily"
+          },
+          "processes": [
+            {
+              "id": "p-brk-1",
+              "order": 1,
+              "name": "OP-10 Twin-Spindle Bore Machining",
+              "type": "dedicated",
+              "cycleTimeSeconds": 76,
+              "changeoverSeconds": 1800,
+              "uptimePercent": 89,
+              "qualityPercent": 98.6,
+              "operatorsCount": 2
+            },
+            {
+              "id": "p-brk-2",
+              "order": 2,
+              "name": "OP-20 Zinc-Nickel E-Coat Dip Line",
+              "type": "shared",
+              "cycleTimeSeconds": 68,
+              "changeoverSeconds": 1200,
+              "uptimePercent": 93,
+              "qualityPercent": 99.1,
+              "operatorsCount": 1
+            },
+            {
+              "id": "p-brk-3",
+              "order": 3,
+              "name": "OP-30 Piston & Seal Press Insertion",
+              "type": "dedicated",
+              "cycleTimeSeconds": 94,
+              "changeoverSeconds": 600,
+              "uptimePercent": 90,
+              "qualityPercent": 98.4,
+              "operatorsCount": 2
+            },
+            {
+              "id": "p-brk-4",
+              "order": 4,
+              "name": "OP-40 High-Pressure Vacuum & Leak Test",
+              "type": "dedicated",
+              "cycleTimeSeconds": 84,
+              "changeoverSeconds": 420,
+              "uptimePercent": 95,
+              "qualityPercent": 99.2,
+              "operatorsCount": 1
+            },
+            {
+              "id": "p-brk-5",
+              "order": 5,
+              "name": "OP-50 Pad Clip Mount & Sequenced Rack",
+              "type": "dedicated",
+              "cycleTimeSeconds": 58,
+              "changeoverSeconds": 240,
+              "uptimePercent": 98,
+              "qualityPercent": 99.7,
+              "operatorsCount": 1
+            }
+          ],
+          "buffers": [
+            {
+              "id": "b-brk-1",
+              "afterProcessId": "p-brk-1",
+              "wipQuantity": 1380,
+              "calculatedDays": 1.5,
+              "flowType": "push"
+            },
+            {
+              "id": "b-brk-2",
+              "afterProcessId": "p-brk-2",
+              "wipQuantity": 1104,
+              "calculatedDays": 1.2,
+              "flowType": "push"
+            },
+            {
+              "id": "b-brk-3",
+              "afterProcessId": "p-brk-3",
+              "wipQuantity": 920,
+              "calculatedDays": 1,
+              "flowType": "fifo"
+            },
+            {
+              "id": "b-brk-4",
+              "afterProcessId": "p-brk-4",
+              "wipQuantity": 644,
+              "calculatedDays": 0.7,
+              "flowType": "fifo"
+            }
+          ],
+          "kaizenBursts": [
+            {
+              "id": "kz-brk-1",
+              "nodeId": "p-brk-3",
+              "nodeName": "OP-30 Piston & Seal Press Insertion",
+              "title": "Quick-Change Caliper Fixture & Inline Leak Test",
+              "description": "Cut twin-spindle changeover from 30m to 10m and rebalance OP-30 below 88s Takt.",
+              "wasteCategory": "Inventory",
+              "priority": "high",
+              "status": "implemented",
+              "owner": "Carlos Mendoza",
+              "targetDate": "2027-03-15",
+              "expectedGain": "-20m CO, -2.8d WIP",
+              "createdAt": "2026-06-05T08:00:00.000Z"
+            }
+          ],
+          "projectCharter": {
+            "workshopTitle": "VSM Workshop: Electro-Hydraulic Brake Caliper Machining & Assy",
+            "workshopDate": "November 2026",
+            "projectDescription": "Dock-to-dock value stream analysis for Gen-4 Floating & Fixed Calipers at Chassis Systems Plant — Monterrey.",
+            "problemStatement": "Cut twin-spindle changeover from 30m to 10m and rebalance OP-30 below 88s Takt.",
+            "processOwner": "Carlos Mendoza",
+            "expectedBusinessResults": "Deliver -20m CO, -2.8d WIP and establish pull-based continuous flow.",
+            "disclaimerOrg": "Chassis Systems Plant — Monterrey",
+            "cftTeam": [
+              {
+                "id": "cft-brk-1",
+                "department": "Production",
+                "memberNames": "Carlos Mendoza",
+                "role": "Process Owner"
+              },
+              {
+                "id": "cft-brk-2",
+                "department": "IE",
+                "memberNames": "Lean Engineer",
+                "role": "Facilitator"
+              },
+              {
+                "id": "cft-brk-3",
+                "department": "QA",
+                "memberNames": "Quality Lead",
+                "role": "Core Member"
+              }
+            ]
+          },
+          "tracking": {
+            "vsmType": "Product VSM",
+            "department": "Chassis Machining",
+            "projectLeader": "Carlos Mendoza",
+            "champion": "Director Chassis Americas",
+            "currentStage": "done",
+            "futureStage": "done",
+            "analysisStage": "done",
+            "processChange": "Yes",
+            "reviewDate": "2026-11-15",
+            "nextReviewDate": "2027-05-15",
+            "calculatedSavingsText": "-20m CO, -2.8d WIP · €164k",
+            "savingsEuro": 164000,
+            "lessonsLearned": "Balanced piston insertion across dual ergonomic presses and halved casting lot sizes.",
+            "jiraTicket": "VSM-BRK-2026",
+            "comments": "Cycle 1 completed & promoted to Rev 2.",
+            "cftInvolvement": {
+              "Prod": true,
+              "IE": true,
+              "QA": true,
+              "Logistics": true
+            }
+          },
+          "notes": "Gen-4 Floating & Fixed Calipers manufacturing value stream (Chassis Systems Plant — Monterrey)."
+        }
+      }
+    ]
+  },
+  "vsm-demo20-brk-future": {
+    "revisionNumber": 2
+  },
+  "vsm-demo20-gbx-current": {
+    "revisionNumber": 2,
+    "reviewHistory": [
+      {
+        "id": "rev-vsm-demo20-gbx-current-r1",
+        "revisionNumber": 1,
+        "cycleLabel": "Nov 2026 Cycle 1 Gearbox Kaizen",
+        "reviewedAt": "2026-10-20T14:00:00.000Z",
+        "reviewer": "Oliver Bennett",
+        "reviewNotes": "Robotic sealant path improved bead consistency and brought OP-30 under Takt.",
+        "metrics": {
+          "leadTimeDays": 22.61,
+          "leadTimeHours": 542.64,
+          "vaTimeSec": 630,
+          "pcePct": 0.032,
+          "taktTimeSec": 150,
+          "dailyDemand": 360,
+          "wipDays": 12.6,
+          "bottleneckName": "OP-30 Case Marriage & RTV Sealant",
+          "kaizenCount": 1
+        },
+        "snapshotData": {
+          "id": "vsm-demo20-gbx-current",
+          "projectType": "product_vsm",
+          "trackingNumber": "GBX",
+          "title": "EV Single-Speed Reduction Gearbox Assembly",
+          "organization": "Drivetrain Works — Wolverhampton",
+          "productFamily": "2-Stage Helical EV Reducers",
+          "author": "Oliver Bennett",
+          "version": 1,
+          "revisionNumber": 1,
+          "stateType": "current",
+          "createdAt": "2026-07-08T08:00:00.000Z",
+          "updatedAt": "2026-08-20T10:00:00.000Z",
+          "demand": {
+            "customerName": "UK & EU EV Platforms",
+            "dailyDemandUnits": 360,
+            "shiftsPerDay": 2,
+            "hoursPerShift": 8,
+            "breaksCount": 2,
+            "breakMinutesEach": 15,
+            "shippingFrequency": "Daily Shuttle",
+            "shippingHoldingDays": 2,
+            "isCustomOrder": false
+          },
+          "supplier": {
+            "supplierName": "Sheffield Gear Forgings",
+            "procurementWaitingDays": 3,
+            "deliveryLeadTimeDays": 7,
+            "transportMode": "truck",
+            "rawMaterialStockUnits": 2160,
+            "vendors": [
+              {
+                "id": "v-gbx-1",
+                "vendorName": "Sheffield Gear Forgings",
+                "materialSupplied": "Case-Hardened Helical Gear Sets",
+                "procurementWaitingDays": 3,
+                "deliveryLeadTimeDays": 7,
+                "transportMode": "truck"
+              }
+            ],
+            "rawMaterials": [
+              {
+                "id": "rm-gbx-1",
+                "materialName": "Case-Hardened Helical Gear Sets",
+                "vendorName": "Sheffield Gear Forgings",
+                "stockUnits": 2160,
+                "unitOfMeasure": "pcs"
+              }
+            ]
+          },
+          "informationFlow": {
+            "controlDepartment": "Transmission Assembly PPC",
+            "orderReceptionChannel": "Electronic EDI/Web",
+            "hasDatabaseStorage": true,
+            "createBuyingList": true,
+            "preliminaryScheduleDays": 3,
+            "weeklySchedule": true,
+            "scheduleDistribution": "Heijunka Box",
+            "scheduleFrequency": "Heijunka Leveling"
+          },
+          "processes": [
+            {
+              "id": "p-gbx-1",
+              "order": 1,
+              "name": "OP-10 Bearing Press & Shim Selection",
+              "type": "dedicated",
+              "cycleTimeSeconds": 124,
+              "changeoverSeconds": 900,
+              "uptimePercent": 92,
+              "qualityPercent": 98.8,
+              "operatorsCount": 2
+            },
+            {
+              "id": "p-gbx-2",
+              "order": 2,
+              "name": "OP-20 Input & Output Shaft Sub-Assy",
+              "type": "dedicated",
+              "cycleTimeSeconds": 118,
+              "changeoverSeconds": 720,
+              "uptimePercent": 94,
+              "qualityPercent": 99.1,
+              "operatorsCount": 2
+            },
+            {
+              "id": "p-gbx-3",
+              "order": 3,
+              "name": "OP-30 Case Marriage & RTV Sealant",
+              "type": "dedicated",
+              "cycleTimeSeconds": 158,
+              "changeoverSeconds": 1200,
+              "uptimePercent": 87,
+              "qualityPercent": 97.9,
+              "operatorsCount": 2
+            },
+            {
+              "id": "p-gbx-4",
+              "order": 4,
+              "name": "OP-40 NVH Acoustic & Torque Spin Test",
+              "type": "dedicated",
+              "cycleTimeSeconds": 142,
+              "changeoverSeconds": 480,
+              "uptimePercent": 91,
+              "qualityPercent": 98.2,
+              "operatorsCount": 1
+            },
+            {
+              "id": "p-gbx-5",
+              "order": 5,
+              "name": "OP-50 Oil Fill, Plug & Shipping Skid",
+              "type": "dedicated",
+              "cycleTimeSeconds": 88,
+              "changeoverSeconds": 240,
+              "uptimePercent": 97,
+              "qualityPercent": 99.7,
+              "operatorsCount": 1
+            }
+          ],
+          "buffers": [
+            {
+              "id": "b-gbx-1",
+              "afterProcessId": "p-gbx-1",
+              "wipQuantity": 432,
+              "calculatedDays": 1.2,
+              "flowType": "fifo"
+            },
+            {
+              "id": "b-gbx-2",
+              "afterProcessId": "p-gbx-2",
+              "wipQuantity": 360,
+              "calculatedDays": 1,
+              "flowType": "fifo"
+            },
+            {
+              "id": "b-gbx-3",
+              "afterProcessId": "p-gbx-3",
+              "wipQuantity": 576,
+              "calculatedDays": 1.6,
+              "flowType": "push"
+            },
+            {
+              "id": "b-gbx-4",
+              "afterProcessId": "p-gbx-4",
+              "wipQuantity": 288,
+              "calculatedDays": 0.8,
+              "flowType": "pull_kanban",
+              "kanbanCardsCount": 5
+            }
+          ],
+          "kaizenBursts": [
+            {
+              "id": "kz-gbx-1",
+              "nodeId": "p-gbx-3",
+              "nodeName": "OP-30 Case Marriage & RTV Sealant",
+              "title": "Robotic RTV Dispense & Dual-Spindle Case Torque",
+              "description": "Eliminate OP-30 bottleneck (158s vs 150s Takt) and cut sealant cure queue by 60%.",
+              "wasteCategory": "Overprocessing",
+              "priority": "high",
+              "status": "implemented",
+              "owner": "Oliver Bennett",
+              "targetDate": "2027-03-15",
+              "expectedGain": "-28s CT, +1.5% FPY",
+              "createdAt": "2026-07-08T08:00:00.000Z"
+            }
+          ],
+          "projectCharter": {
+            "workshopTitle": "VSM Workshop: EV Single-Speed Reduction Gearbox Assembly",
+            "workshopDate": "November 2026",
+            "projectDescription": "Dock-to-dock value stream analysis for 2-Stage Helical EV Reducers at Drivetrain Works — Wolverhampton.",
+            "problemStatement": "Eliminate OP-30 bottleneck (158s vs 150s Takt) and cut sealant cure queue by 60%.",
+            "processOwner": "Oliver Bennett",
+            "expectedBusinessResults": "Deliver -28s CT, +1.5% FPY and establish pull-based continuous flow.",
+            "disclaimerOrg": "Drivetrain Works — Wolverhampton",
+            "cftTeam": [
+              {
+                "id": "cft-gbx-1",
+                "department": "Production",
+                "memberNames": "Oliver Bennett",
+                "role": "Process Owner"
+              },
+              {
+                "id": "cft-gbx-2",
+                "department": "IE",
+                "memberNames": "Lean Engineer",
+                "role": "Facilitator"
+              },
+              {
+                "id": "cft-gbx-3",
+                "department": "QA",
+                "memberNames": "Quality Lead",
+                "role": "Core Member"
+              }
+            ]
+          },
+          "tracking": {
+            "vsmType": "Product VSM",
+            "department": "Transmission Assembly",
+            "projectLeader": "Oliver Bennett",
+            "champion": "VP Drivetrain Europe",
+            "currentStage": "done",
+            "futureStage": "done",
+            "analysisStage": "done",
+            "processChange": "Yes",
+            "reviewDate": "2026-11-15",
+            "nextReviewDate": "2027-05-15",
+            "calculatedSavingsText": "-28s CT, +1.5% FPY · €192k",
+            "savingsEuro": 192000,
+            "lessonsLearned": "Robotic sealant path improved bead consistency and brought OP-30 under Takt.",
+            "jiraTicket": "VSM-GBX-2026",
+            "comments": "Cycle 1 completed & promoted to Rev 2.",
+            "cftInvolvement": {
+              "Prod": true,
+              "IE": true,
+              "QA": true,
+              "Logistics": true
+            }
+          },
+          "notes": "2-Stage Helical EV Reducers manufacturing value stream (Drivetrain Works — Wolverhampton)."
+        }
+      }
+    ]
+  },
+  "vsm-demo20-gbx-future": {
+    "revisionNumber": 2
+  },
+  "vsm-demo20-lid-current": {
+    "revisionNumber": 2,
+    "reviewHistory": [
+      {
+        "id": "rev-vsm-demo20-lid-current-r1",
+        "revisionNumber": 1,
+        "cycleLabel": "Q4 2026 Cleanroom Yield Review",
+        "reviewedAt": "2026-10-20T14:00:00.000Z",
+        "reviewer": "Priya Ramanathan",
+        "reviewNotes": "Closed-loop piezo alignment boosted FPY from 96.9% to 98.8% and doubled throughput stability.",
+        "metrics": {
+          "leadTimeDays": 16.91,
+          "leadTimeHours": 405.84,
+          "vaTimeSec": 797,
+          "pcePct": 0.055,
+          "taktTimeSec": 192.9,
+          "dailyDemand": 280,
+          "wipDays": 8.9,
+          "bottleneckName": "OP-20 Active 6-Axis Lens Alignment",
+          "kaizenCount": 1
+        },
+        "snapshotData": {
+          "id": "vsm-demo20-lid-current",
+          "projectType": "product_vsm",
+          "trackingNumber": "LID",
+          "title": "Solid-State Automotive LiDAR Sensor Calibration",
+          "organization": "OptoElectronics Fab — San Jose",
+          "productFamily": "Long-Range ADAS LiDAR Modules",
+          "author": "Priya Ramanathan",
+          "version": 1,
+          "revisionNumber": 1,
+          "stateType": "current",
+          "createdAt": "2026-08-11T08:00:00.000Z",
+          "updatedAt": "2026-08-20T10:00:00.000Z",
+          "demand": {
+            "customerName": "Tier-1 ADAS Integrators",
+            "dailyDemandUnits": 280,
+            "shiftsPerDay": 2,
+            "hoursPerShift": 8,
+            "breaksCount": 2,
+            "breakMinutesEach": 15,
+            "shippingFrequency": "Air Express 3x Weekly",
+            "shippingHoldingDays": 1.6,
+            "isCustomOrder": false
+          },
+          "supplier": {
+            "supplierName": "Kyoto Photonics Co.",
+            "procurementWaitingDays": 2,
+            "deliveryLeadTimeDays": 6,
+            "transportMode": "air",
+            "rawMaterialStockUnits": 1120,
+            "vendors": [
+              {
+                "id": "v-lid-1",
+                "vendorName": "Kyoto Photonics Co.",
+                "materialSupplied": "905nm VCSEL Laser Arrays",
+                "procurementWaitingDays": 2,
+                "deliveryLeadTimeDays": 6,
+                "transportMode": "air"
+              },
+              {
+                "id": "v-lid-2",
+                "vendorName": "Zeiss Precision Glass",
+                "materialSupplied": "AR-Coated Optical Windows",
+                "procurementWaitingDays": 1.2,
+                "deliveryLeadTimeDays": 6,
+                "transportMode": "air"
+              }
+            ],
+            "rawMaterials": [
+              {
+                "id": "rm-lid-1",
+                "materialName": "905nm VCSEL Laser Arrays",
+                "vendorName": "Kyoto Photonics Co.",
+                "stockUnits": 728,
+                "unitOfMeasure": "pcs"
+              },
+              {
+                "id": "rm-lid-2",
+                "materialName": "AR-Coated Optical Windows",
+                "vendorName": "Zeiss Precision Glass",
+                "stockUnits": 392,
+                "unitOfMeasure": "pcs"
+              }
+            ]
+          },
+          "informationFlow": {
+            "controlDepartment": "Cleanroom Optics PPC",
+            "orderReceptionChannel": "Electronic EDI/Web",
+            "hasDatabaseStorage": true,
+            "createBuyingList": true,
+            "preliminaryScheduleDays": 3,
+            "weeklySchedule": true,
+            "scheduleDistribution": "Electronic Kanban",
+            "scheduleFrequency": "Daily"
+          },
+          "processes": [
+            {
+              "id": "p-lid-1",
+              "order": 1,
+              "name": "OP-10 Cleanroom Die-Attach & Wirebond",
+              "type": "dedicated",
+              "cycleTimeSeconds": 152,
+              "changeoverSeconds": 1500,
+              "uptimePercent": 91,
+              "qualityPercent": 98.2,
+              "operatorsCount": 2
+            },
+            {
+              "id": "p-lid-2",
+              "order": 2,
+              "name": "OP-20 Active 6-Axis Lens Alignment",
+              "type": "dedicated",
+              "cycleTimeSeconds": 204,
+              "changeoverSeconds": 1200,
+              "uptimePercent": 86,
+              "qualityPercent": 96.9,
+              "operatorsCount": 2
+            },
+            {
+              "id": "p-lid-3",
+              "order": 3,
+              "name": "OP-30 Hermetic Nitrogen Seal & Cure",
+              "type": "dedicated",
+              "cycleTimeSeconds": 145,
+              "changeoverSeconds": 600,
+              "uptimePercent": 95,
+              "qualityPercent": 99.1,
+              "operatorsCount": 1
+            },
+            {
+              "id": "p-lid-4",
+              "order": 4,
+              "name": "OP-40 150m Dark-Tunnel Range Calibration",
+              "type": "dedicated",
+              "cycleTimeSeconds": 186,
+              "changeoverSeconds": 480,
+              "uptimePercent": 92,
+              "qualityPercent": 98.4,
+              "operatorsCount": 2
+            },
+            {
+              "id": "p-lid-5",
+              "order": 5,
+              "name": "OP-50 Thermal Shock & ESD Packout",
+              "type": "dedicated",
+              "cycleTimeSeconds": 110,
+              "changeoverSeconds": 240,
+              "uptimePercent": 98,
+              "qualityPercent": 99.6,
+              "operatorsCount": 1
+            }
+          ],
+          "buffers": [
+            {
+              "id": "b-lid-1",
+              "afterProcessId": "p-lid-1",
+              "wipQuantity": 308,
+              "calculatedDays": 1.1,
+              "flowType": "fifo"
+            },
+            {
+              "id": "b-lid-2",
+              "afterProcessId": "p-lid-2",
+              "wipQuantity": 532,
+              "calculatedDays": 1.9,
+              "flowType": "push"
+            },
+            {
+              "id": "b-lid-3",
+              "afterProcessId": "p-lid-3",
+              "wipQuantity": 280,
+              "calculatedDays": 1,
+              "flowType": "fifo"
+            },
+            {
+              "id": "b-lid-4",
+              "afterProcessId": "p-lid-4",
+              "wipQuantity": 196,
+              "calculatedDays": 0.7,
+              "flowType": "fifo"
+            }
+          ],
+          "kaizenBursts": [
+            {
+              "id": "kz-lid-1",
+              "nodeId": "p-lid-2",
+              "nodeName": "OP-20 Active 6-Axis Lens Alignment",
+              "title": "Parallel Dual-Nest Active Optical Alignment",
+              "description": "Slash OP-20 cycle time from 204s to 155s (below 192.9s Takt) and cut cleanroom rework.",
+              "wasteCategory": "Defects",
+              "priority": "high",
+              "status": "implemented",
+              "owner": "Priya Ramanathan",
+              "targetDate": "2027-03-15",
+              "expectedGain": "-49s CT, +2.3% FPY",
+              "createdAt": "2026-08-11T08:00:00.000Z"
+            }
+          ],
+          "projectCharter": {
+            "workshopTitle": "VSM Workshop: Solid-State Automotive LiDAR Sensor Calibration",
+            "workshopDate": "November 2026",
+            "projectDescription": "Dock-to-dock value stream analysis for Long-Range ADAS LiDAR Modules at OptoElectronics Fab — San Jose.",
+            "problemStatement": "Slash OP-20 cycle time from 204s to 155s (below 192.9s Takt) and cut cleanroom rework.",
+            "processOwner": "Priya Ramanathan",
+            "expectedBusinessResults": "Deliver -49s CT, +2.3% FPY and establish pull-based continuous flow.",
+            "disclaimerOrg": "OptoElectronics Fab — San Jose",
+            "cftTeam": [
+              {
+                "id": "cft-lid-1",
+                "department": "Production",
+                "memberNames": "Priya Ramanathan",
+                "role": "Process Owner"
+              },
+              {
+                "id": "cft-lid-2",
+                "department": "IE",
+                "memberNames": "Lean Engineer",
+                "role": "Facilitator"
+              },
+              {
+                "id": "cft-lid-3",
+                "department": "QA",
+                "memberNames": "Quality Lead",
+                "role": "Core Member"
+              }
+            ]
+          },
+          "tracking": {
+            "vsmType": "Product VSM",
+            "department": "Cleanroom Optics",
+            "projectLeader": "Priya Ramanathan",
+            "champion": "SVP Autonomous Sensors",
+            "currentStage": "done",
+            "futureStage": "done",
+            "analysisStage": "done",
+            "processChange": "Yes",
+            "reviewDate": "2026-11-15",
+            "nextReviewDate": "2027-05-15",
+            "calculatedSavingsText": "-49s CT, +2.3% FPY · €268k",
+            "savingsEuro": 268000,
+            "lessonsLearned": "Closed-loop piezo alignment boosted FPY from 96.9% to 98.8% and doubled throughput stability.",
+            "jiraTicket": "VSM-LID-2026",
+            "comments": "Cycle 1 completed & promoted to Rev 2.",
+            "cftInvolvement": {
+              "Prod": true,
+              "IE": true,
+              "QA": true,
+              "Logistics": true
+            }
+          },
+          "notes": "Long-Range ADAS LiDAR Modules manufacturing value stream (OptoElectronics Fab — San Jose)."
+        }
+      }
+    ]
+  },
+  "vsm-demo20-lid-future": {
+    "revisionNumber": 2
+  },
+  "vsm-demo20-med-current": {
+    "revisionNumber": 2,
+    "reviewHistory": [
+      {
+        "id": "rev-vsm-demo20-med-current-r1",
+        "revisionNumber": 1,
+        "cycleLabel": "Q3 2026 ISO-13485 Flow Kaizen",
+        "reviewedAt": "2026-10-20T14:00:00.000Z",
+        "reviewer": "Siobhan Gallagher",
+        "reviewNotes": "Multi-channel test rig cut batch queuing by 50% while preserving 100% FDA traceability.",
+        "metrics": {
+          "leadTimeDays": 22.52,
+          "leadTimeHours": 540.48,
+          "vaTimeSec": 878,
+          "pcePct": 0.045,
+          "taktTimeSec": 225,
+          "dailyDemand": 240,
+          "wipDays": 12.5,
+          "bottleneckName": "OP-30 Firmware Flash & Occlusion Cal",
+          "kaizenCount": 1
+        },
+        "snapshotData": {
+          "id": "vsm-demo20-med-current",
+          "projectType": "product_vsm",
+          "trackingNumber": "MED",
+          "title": "Smart Infusion Pump Cleanroom Assembly",
+          "organization": "MedTech Manufacturing — Galway",
+          "productFamily": "ICU Programmable Volumetric Pumps",
+          "author": "Siobhan Gallagher",
+          "version": 1,
+          "revisionNumber": 1,
+          "stateType": "current",
+          "createdAt": "2026-09-14T08:00:00.000Z",
+          "updatedAt": "2026-08-20T10:00:00.000Z",
+          "demand": {
+            "customerName": "EU & US Hospital Networks",
+            "dailyDemandUnits": 240,
+            "shiftsPerDay": 2,
+            "hoursPerShift": 8,
+            "breaksCount": 2,
+            "breakMinutesEach": 15,
+            "shippingFrequency": "Daily Cold-Chain & Parcel",
+            "shippingHoldingDays": 2.2,
+            "isCustomOrder": false
+          },
+          "supplier": {
+            "supplierName": "Swiss Micro-Stepper AG",
+            "procurementWaitingDays": 3,
+            "deliveryLeadTimeDays": 7,
+            "transportMode": "air",
+            "rawMaterialStockUnits": 1320,
+            "vendors": [
+              {
+                "id": "v-med-1",
+                "vendorName": "Swiss Micro-Stepper AG",
+                "materialSupplied": "Medical Peristaltic Drive Modules",
+                "procurementWaitingDays": 3,
+                "deliveryLeadTimeDays": 7,
+                "transportMode": "air"
+              }
+            ],
+            "rawMaterials": [
+              {
+                "id": "rm-med-1",
+                "materialName": "Medical Peristaltic Drive Modules",
+                "vendorName": "Swiss Micro-Stepper AG",
+                "stockUnits": 1320,
+                "unitOfMeasure": "pcs"
+              }
+            ]
+          },
+          "informationFlow": {
+            "controlDepartment": "Medical Assembly PPC",
+            "orderReceptionChannel": "Electronic EDI/Web",
+            "hasDatabaseStorage": true,
+            "createBuyingList": true,
+            "preliminaryScheduleDays": 3,
+            "weeklySchedule": true,
+            "scheduleDistribution": "Physical Kanban Post",
+            "scheduleFrequency": "Daily"
+          },
+          "processes": [
+            {
+              "id": "p-med-1",
+              "order": 1,
+              "name": "OP-10 Chassis & Peristaltic Finger Assy",
+              "type": "dedicated",
+              "cycleTimeSeconds": 175,
+              "changeoverSeconds": 900,
+              "uptimePercent": 95,
+              "qualityPercent": 99.2,
+              "operatorsCount": 2
+            },
+            {
+              "id": "p-med-2",
+              "order": 2,
+              "name": "OP-20 Control PCB & Touchscreen Mate",
+              "type": "dedicated",
+              "cycleTimeSeconds": 158,
+              "changeoverSeconds": 600,
+              "uptimePercent": 96,
+              "qualityPercent": 99.4,
+              "operatorsCount": 1
+            },
+            {
+              "id": "p-med-3",
+              "order": 3,
+              "name": "OP-30 Firmware Flash & Occlusion Cal",
+              "type": "dedicated",
+              "cycleTimeSeconds": 238,
+              "changeoverSeconds": 720,
+              "uptimePercent": 90,
+              "qualityPercent": 98.1,
+              "operatorsCount": 2
+            },
+            {
+              "id": "p-med-4",
+              "order": 4,
+              "name": "OP-40 4-Hour Gravimetric Flow Burn-In",
+              "type": "dedicated",
+              "cycleTimeSeconds": 195,
+              "changeoverSeconds": 420,
+              "uptimePercent": 94,
+              "qualityPercent": 99.3,
+              "operatorsCount": 1
+            },
+            {
+              "id": "p-med-5",
+              "order": 5,
+              "name": "OP-50 DHR Traceability & Sterile Carton",
+              "type": "dedicated",
+              "cycleTimeSeconds": 112,
+              "changeoverSeconds": 180,
+              "uptimePercent": 99,
+              "qualityPercent": 99.9,
+              "operatorsCount": 1
+            }
+          ],
+          "buffers": [
+            {
+              "id": "b-med-1",
+              "afterProcessId": "p-med-1",
+              "wipQuantity": 240,
+              "calculatedDays": 1,
+              "flowType": "fifo"
+            },
+            {
+              "id": "b-med-2",
+              "afterProcessId": "p-med-2",
+              "wipQuantity": 216,
+              "calculatedDays": 0.9,
+              "flowType": "fifo"
+            },
+            {
+              "id": "b-med-3",
+              "afterProcessId": "p-med-3",
+              "wipQuantity": 408,
+              "calculatedDays": 1.7,
+              "flowType": "push"
+            },
+            {
+              "id": "b-med-4",
+              "afterProcessId": "p-med-4",
+              "wipQuantity": 288,
+              "calculatedDays": 1.2,
+              "flowType": "fifo"
+            }
+          ],
+          "kaizenBursts": [
+            {
+              "id": "kz-med-1",
+              "nodeId": "p-med-3",
+              "nodeName": "OP-30 Firmware Flash & Occlusion Cal",
+              "title": "8-Channel Parallel Firmware & Occlusion Rig",
+              "description": "Cut OP-30 calibration CT below 225s Takt and integrate automated eDHR barcode capture.",
+              "wasteCategory": "Waiting",
+              "priority": "high",
+              "status": "implemented",
+              "owner": "Siobhan Gallagher",
+              "targetDate": "2027-03-15",
+              "expectedGain": "-56s CT, -2.4d LT",
+              "createdAt": "2026-09-14T08:00:00.000Z"
+            }
+          ],
+          "projectCharter": {
+            "workshopTitle": "VSM Workshop: Smart Infusion Pump Cleanroom Assembly",
+            "workshopDate": "November 2026",
+            "projectDescription": "Dock-to-dock value stream analysis for ICU Programmable Volumetric Pumps at MedTech Manufacturing — Galway.",
+            "problemStatement": "Cut OP-30 calibration CT below 225s Takt and integrate automated eDHR barcode capture.",
+            "processOwner": "Siobhan Gallagher",
+            "expectedBusinessResults": "Deliver -56s CT, -2.4d LT and establish pull-based continuous flow.",
+            "disclaimerOrg": "MedTech Manufacturing — Galway",
+            "cftTeam": [
+              {
+                "id": "cft-med-1",
+                "department": "Production",
+                "memberNames": "Siobhan Gallagher",
+                "role": "Process Owner"
+              },
+              {
+                "id": "cft-med-2",
+                "department": "IE",
+                "memberNames": "Lean Engineer",
+                "role": "Facilitator"
+              },
+              {
+                "id": "cft-med-3",
+                "department": "QA",
+                "memberNames": "Quality Lead",
+                "role": "Core Member"
+              }
+            ]
+          },
+          "tracking": {
+            "vsmType": "Product VSM",
+            "department": "Medical Assembly",
+            "projectLeader": "Siobhan Gallagher",
+            "champion": "VP Quality & Operations",
+            "currentStage": "done",
+            "futureStage": "done",
+            "analysisStage": "done",
+            "processChange": "Yes",
+            "reviewDate": "2026-11-15",
+            "nextReviewDate": "2027-05-15",
+            "calculatedSavingsText": "-56s CT, -2.4d LT · €175k",
+            "savingsEuro": 175000,
+            "lessonsLearned": "Multi-channel test rig cut batch queuing by 50% while preserving 100% FDA traceability.",
+            "jiraTicket": "VSM-MED-2026",
+            "comments": "Cycle 1 completed & promoted to Rev 2.",
+            "cftInvolvement": {
+              "Prod": true,
+              "IE": true,
+              "QA": true,
+              "Logistics": true
+            }
+          },
+          "notes": "ICU Programmable Volumetric Pumps manufacturing value stream (MedTech Manufacturing — Galway)."
+        }
+      }
+    ]
+  },
+  "vsm-demo20-med-future": {
+    "revisionNumber": 2
+  },
+  "vsm-demo20-aer-current": {
+    "revisionNumber": 2,
+    "reviewHistory": [
+      {
+        "id": "rev-vsm-demo20-aer-current-r1",
+        "revisionNumber": 1,
+        "cycleLabel": "Nov 2026 Aerospace Lead-Time Kaizen",
+        "reviewedAt": "2026-10-20T14:00:00.000Z",
+        "reviewer": "Jean-Luc Moreau",
+        "reviewNotes": "Externalized fixture presetting slashed grinding changeover by 55% and cut WIP by 4 days.",
+        "metrics": {
+          "leadTimeDays": 36.63,
+          "leadTimeHours": 879.12,
+          "vaTimeSec": 1522,
+          "pcePct": 0.048,
+          "taktTimeSec": 360,
+          "dailyDemand": 150,
+          "wipDays": 19.6,
+          "bottleneckName": "OP-20 5-Axis Creep-Feed Root Grinding",
+          "kaizenCount": 1
+        },
+        "snapshotData": {
+          "id": "vsm-demo20-aer-current",
+          "projectType": "product_vsm",
+          "trackingNumber": "AER",
+          "title": "Titanium Turbine Blade Investment Casting & Grinding",
+          "organization": "AeroPropulsion Plant — Toulouse",
+          "productFamily": "Single-Crystal HP Turbine Blades",
+          "author": "Jean-Luc Moreau",
+          "version": 1,
+          "revisionNumber": 1,
+          "stateType": "current",
+          "createdAt": "2026-10-17T08:00:00.000Z",
+          "updatedAt": "2026-08-20T10:00:00.000Z",
+          "demand": {
+            "customerName": "Commercial Jet Engine Final Assy",
+            "dailyDemandUnits": 150,
+            "shiftsPerDay": 2,
+            "hoursPerShift": 8,
+            "breaksCount": 2,
+            "breakMinutesEach": 15,
+            "shippingFrequency": "2x Weekly Certified Crate",
+            "shippingHoldingDays": 3,
+            "isCustomOrder": false
+          },
+          "supplier": {
+            "supplierName": "Aubert Superalloys SA",
+            "procurementWaitingDays": 5,
+            "deliveryLeadTimeDays": 12,
+            "transportMode": "train",
+            "rawMaterialStockUnits": 1200,
+            "vendors": [
+              {
+                "id": "v-aer-1",
+                "vendorName": "Aubert Superalloys SA",
+                "materialSupplied": "Nickel-Titanium Master Alloy Ingots",
+                "procurementWaitingDays": 5,
+                "deliveryLeadTimeDays": 12,
+                "transportMode": "train"
+              }
+            ],
+            "rawMaterials": [
+              {
+                "id": "rm-aer-1",
+                "materialName": "Nickel-Titanium Master Alloy Ingots",
+                "vendorName": "Aubert Superalloys SA",
+                "stockUnits": 1200,
+                "unitOfMeasure": "pcs"
+              }
+            ]
+          },
+          "informationFlow": {
+            "controlDepartment": "Aero Precision PPC",
+            "orderReceptionChannel": "Electronic EDI/Web",
+            "hasDatabaseStorage": true,
+            "createBuyingList": true,
+            "preliminaryScheduleDays": 3,
+            "weeklySchedule": true,
+            "scheduleDistribution": "Floor Supervisors",
+            "scheduleFrequency": "Weekly"
+          },
+          "processes": [
+            {
+              "id": "p-aer-1",
+              "order": 1,
+              "name": "OP-10 Ceramic Shell Dip & Vacuum Cast",
+              "type": "dedicated",
+              "cycleTimeSeconds": 310,
+              "changeoverSeconds": 3600,
+              "uptimePercent": 88,
+              "qualityPercent": 96.5,
+              "operatorsCount": 2
+            },
+            {
+              "id": "p-aer-2",
+              "order": 2,
+              "name": "OP-20 5-Axis Creep-Feed Root Grinding",
+              "type": "dedicated",
+              "cycleTimeSeconds": 382,
+              "changeoverSeconds": 2700,
+              "uptimePercent": 85,
+              "qualityPercent": 97.4,
+              "operatorsCount": 2
+            },
+            {
+              "id": "p-aer-3",
+              "order": 3,
+              "name": "OP-30 EDM Film Cooling Hole Drilling",
+              "type": "dedicated",
+              "cycleTimeSeconds": 335,
+              "changeoverSeconds": 1800,
+              "uptimePercent": 90,
+              "qualityPercent": 98.1,
+              "operatorsCount": 2
+            },
+            {
+              "id": "p-aer-4",
+              "order": 4,
+              "name": "OP-40 Fluorescent Penetrant & X-Ray NDT",
+              "type": "dedicated",
+              "cycleTimeSeconds": 275,
+              "changeoverSeconds": 900,
+              "uptimePercent": 95,
+              "qualityPercent": 98.8,
+              "operatorsCount": 2
+            },
+            {
+              "id": "p-aer-5",
+              "order": 5,
+              "name": "OP-50 Airflow Rig & AS9100 Certification",
+              "type": "dedicated",
+              "cycleTimeSeconds": 220,
+              "changeoverSeconds": 480,
+              "uptimePercent": 97,
+              "qualityPercent": 99.5,
+              "operatorsCount": 1
+            }
+          ],
+          "buffers": [
+            {
+              "id": "b-aer-1",
+              "afterProcessId": "p-aer-1",
+              "wipQuantity": 375,
+              "calculatedDays": 2.5,
+              "flowType": "push"
+            },
+            {
+              "id": "b-aer-2",
+              "afterProcessId": "p-aer-2",
+              "wipQuantity": 420,
+              "calculatedDays": 2.8,
+              "flowType": "push"
+            },
+            {
+              "id": "b-aer-3",
+              "afterProcessId": "p-aer-3",
+              "wipQuantity": 285,
+              "calculatedDays": 1.9,
+              "flowType": "fifo"
+            },
+            {
+              "id": "b-aer-4",
+              "afterProcessId": "p-aer-4",
+              "wipQuantity": 210,
+              "calculatedDays": 1.4,
+              "flowType": "fifo"
+            }
+          ],
+          "kaizenBursts": [
+            {
+              "id": "kz-aer-1",
+              "nodeId": "p-aer-2",
+              "nodeName": "OP-20 5-Axis Creep-Feed Root Grinding",
+              "title": "Automated Wheel Dress & Palletized Root Grinding",
+              "description": "Reduce OP-20 grinding cycle from 382s to 315s (under 360s Takt) and shrink batch WIP.",
+              "wasteCategory": "Inventory",
+              "priority": "high",
+              "status": "implemented",
+              "owner": "Jean-Luc Moreau",
+              "targetDate": "2027-03-15",
+              "expectedGain": "-67s CT, -5.2d LT",
+              "createdAt": "2026-10-17T08:00:00.000Z"
+            }
+          ],
+          "projectCharter": {
+            "workshopTitle": "VSM Workshop: Titanium Turbine Blade Investment Casting & Grinding",
+            "workshopDate": "November 2026",
+            "projectDescription": "Dock-to-dock value stream analysis for Single-Crystal HP Turbine Blades at AeroPropulsion Plant — Toulouse.",
+            "problemStatement": "Reduce OP-20 grinding cycle from 382s to 315s (under 360s Takt) and shrink batch WIP.",
+            "processOwner": "Jean-Luc Moreau",
+            "expectedBusinessResults": "Deliver -67s CT, -5.2d LT and establish pull-based continuous flow.",
+            "disclaimerOrg": "AeroPropulsion Plant — Toulouse",
+            "cftTeam": [
+              {
+                "id": "cft-aer-1",
+                "department": "Production",
+                "memberNames": "Jean-Luc Moreau",
+                "role": "Process Owner"
+              },
+              {
+                "id": "cft-aer-2",
+                "department": "IE",
+                "memberNames": "Lean Engineer",
+                "role": "Facilitator"
+              },
+              {
+                "id": "cft-aer-3",
+                "department": "QA",
+                "memberNames": "Quality Lead",
+                "role": "Core Member"
+              }
+            ]
+          },
+          "tracking": {
+            "vsmType": "Product VSM",
+            "department": "Aero Precision",
+            "projectLeader": "Jean-Luc Moreau",
+            "champion": "Director Aero Engines",
+            "currentStage": "done",
+            "futureStage": "done",
+            "analysisStage": "done",
+            "processChange": "Yes",
+            "reviewDate": "2026-11-15",
+            "nextReviewDate": "2027-05-15",
+            "calculatedSavingsText": "-67s CT, -5.2d LT · €310k",
+            "savingsEuro": 310000,
+            "lessonsLearned": "Externalized fixture presetting slashed grinding changeover by 55% and cut WIP by 4 days.",
+            "jiraTicket": "VSM-AER-2026",
+            "comments": "Cycle 1 completed & promoted to Rev 2.",
+            "cftInvolvement": {
+              "Prod": true,
+              "IE": true,
+              "QA": true,
+              "Logistics": true
+            }
+          },
+          "notes": "Single-Crystal HP Turbine Blades manufacturing value stream (AeroPropulsion Plant — Toulouse)."
+        }
+      }
+    ]
+  },
+  "vsm-demo20-aer-future": {
+    "revisionNumber": 2
+  }
+}
